@@ -1,0 +1,119 @@
+{
+  "seo": {
+    "title": "About — TrueTouch United",
+    "description": "Learn about TrueTouch United's mission to provide free youth soccer in Woodbridge, Virginia. Our story, values, and commitment to inclusion.",
+    "keywords": "about TrueTouch United, youth soccer nonprofit, Woodbridge Virginia, soccer mission"
+  },
+  "hero": {
+    "heading": "Our [[Story]]",
+    "desc": "Born from a belief that every child deserves the chance to play — regardless of what's in their family's wallet."
+  },
+  "marquee": [
+    "Inclusion",
+    "Equality",
+    "Empowerment",
+    "Community",
+    "Soccer"
+  ],
+  "story": {
+    "tag": "The Beginning",
+    "heading": "A [[Simple Idea]] That Changed Everything",
+    "p1": "In Woodbridge, Virginia, too many kids were watching from the sidelines — not because they didn't want to play, but because **their families couldn't afford it.**",
+    "p2": "Registration fees. Cleats. Uniforms. Shin guards. It all adds up. And for families already stretched thin, soccer becomes a luxury instead of a right.",
+    "p3": "TrueTouch United was created to fix that. We believe the beautiful game should be exactly that — **beautiful, accessible, and free for every child who wants to play.**",
+    "button": "Get in Touch",
+    "image": "/images/ttu-founders.jpg",
+    "imageAlt": "TrueTouch United founders standing together at the cage pitch"
+  },
+  "vision": {
+    "tag": "Our Vision",
+    "heading": "A Future Where\n[[Money]] Never\nDecides Who\n((Plays))",
+    "cards": [
+      {
+        "value": "100%",
+        "label": "Of our programs are free for participants"
+      },
+      {
+        "value": "All Ages",
+        "label": "Youth programs across multiple age groups"
+      },
+      {
+        "value": "Open Door",
+        "label": "Everyone is welcome — no questions asked"
+      }
+    ]
+  },
+  "values": {
+    "tag": "Core Values",
+    "heading": "What Drives [[Us]]",
+    "items": [
+      {
+        "icon": "🌎",
+        "title": "Inclusion",
+        "text": "Every child belongs on the pitch. We break down barriers and build bridges through the universal language of soccer."
+      },
+      {
+        "icon": "💪",
+        "title": "Empowerment",
+        "text": "We don't just teach soccer. We build confidence, leadership, and resilience that carries into every part of life."
+      },
+      {
+        "icon": "❤️",
+        "title": "Community",
+        "text": "We're neighbors helping neighbors. Our strength comes from the community we serve and the bonds we create together."
+      }
+    ]
+  },
+  "support": {
+    "tag": "Why Us",
+    "heading": "Three Reasons to\nBack [[TrueTouch]]",
+    "items": [
+      {
+        "title": "Community Focused",
+        "text": "Deeply rooted in Woodbridge, VA — we prioritize local youth and know the families we serve by name."
+      },
+      {
+        "title": "Inclusive Programs",
+        "text": "Our programs welcome all children regardless of financial situation. No kid gets turned away. Ever."
+      },
+      {
+        "title": "Passionate Coaches",
+        "text": "Volunteer coaches who show up because they care — nurturing talent and instilling real sportsmanship."
+      }
+    ]
+  },
+  "team": {
+    "tag": "The People",
+    "heading": "Meet the [[Team]]",
+    "intro": "The passionate individuals behind TrueTouch United who make it all happen.",
+    "members": [
+      {
+        "photo": "/images/team-thane.jpg",
+        "alt": "Thane Foster-Simeon",
+        "name": "Thane Foster-Simeon",
+        "role": "Founder & Director",
+        "bio": "Leading the mission to ensure every kid in Woodbridge has the chance to play soccer — no matter what."
+      },
+      {
+        "photo": "/images/team-melissa.jpg",
+        "alt": "Melissa DelAguila",
+        "name": "Melissa DelAguila",
+        "role": "Co-Founder",
+        "bio": "Dedicated to building community partnerships and making soccer accessible to every family."
+      },
+      {
+        "photo": "/images/team-coach-johnny.jpg",
+        "alt": "Coach Johnny",
+        "name": "Coach Johnny",
+        "role": "Community Manager",
+        "bio": "Connecting families, volunteers, and partners to strengthen our community impact."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Join the\nMovement",
+    "text": "Be part of the team that's changing lives — one game at a time.",
+    "button": "Donate",
+    "button2": "Contact Us"
+  }
+}

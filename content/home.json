@@ -1,0 +1,126 @@
+{
+  "seo": {
+    "title": "TrueTouch United — Every Kid Deserves to Play",
+    "description": "TrueTouch United is a Woodbridge, Virginia nonprofit empowering youth through free soccer programs. We remove financial barriers so every kid can play.",
+    "keywords": "youth soccer, Woodbridge VA, nonprofit, free soccer, kids sports, TrueTouch United, community soccer"
+  },
+  "hero": {
+    "eyebrow": "Woodbridge, Virginia",
+    "image": "/images/hero-kids.png",
+    "imageAlt": "Kids playing soccer and high-fiving at golden hour",
+    "heading": "Every Kid\n[[Deserves]]\nto Play",
+    "thin": "No matter what.",
+    "sub": "TrueTouch United removes financial barriers so every child in our community can experience the power of soccer. Zero cost. Zero exceptions.",
+    "primaryButton": "Get Involved",
+    "secondaryButton": "Donate",
+    "stats": [
+      {
+        "value": "$0",
+        "label": "Cost to Play"
+      },
+      {
+        "value": "100+",
+        "label": "Kids Served"
+      }
+    ]
+  },
+  "marquee": [
+    "Empowerment",
+    "Inclusion",
+    "Free to Play",
+    "Community",
+    "Confidence",
+    "Soccer"
+  ],
+  "mission": {
+    "tag": "Our Mission",
+    "heading": "Building\n[[Champions]]\nOn & Off\nthe Pitch",
+    "p1": "We're not just running a soccer program — we're building a movement. TrueTouch United was born from a simple, non-negotiable belief: **no child should be denied the chance to play because their family can't afford it.**",
+    "p2": "Through community fundraising, local partnerships, and dedicated volunteers, we cover everything — registration, equipment, uniforms — so kids can focus on what matters: the game.",
+    "button": "Our Story",
+    "image": "/images/ttu-mission-kids.jpg",
+    "imageAlt": "TrueTouch United coaches and players celebrating together on the cage pitch",
+    "quote": "Every child deserves to feel the grass under their cleats and the pride of being part of a team."
+  },
+  "stats": [
+    {
+      "animate": true,
+      "count": 100,
+      "suffix": "+",
+      "label": "Youth Served"
+    },
+    {
+      "animate": false,
+      "text": "$0",
+      "color": "white",
+      "label": "Cost to Families"
+    },
+    {
+      "animate": true,
+      "count": 20,
+      "suffix": "+",
+      "label": "Volunteers"
+    },
+    {
+      "animate": false,
+      "text": "100%",
+      "color": "cyan",
+      "label": "Community Driven"
+    }
+  ],
+  "initiatives": {
+    "tag": "What We Do",
+    "heading": "Our [[Initiatives]]",
+    "intro": "Three pillars that power everything we do for the youth of Woodbridge.",
+    "items": [
+      {
+        "icon": "⚡",
+        "title": "Skill Development",
+        "text": "Training camps that equip kids with technical soccer skills and real-world confidence. Every session is free and open to all."
+      },
+      {
+        "icon": "💰",
+        "title": "Fundraising",
+        "text": "Community-driven events that raise the funds needed to keep every program completely free for participating families."
+      },
+      {
+        "icon": "🤝",
+        "title": "Community",
+        "text": "We partner with local businesses, schools, and organizations to expand access and bring soccer to underserved youth."
+      }
+    ]
+  },
+  "featured": {
+    "sectionHeading": "Upcoming\n[[Event]]",
+    "month": "April",
+    "day": "19",
+    "year": "2026",
+    "flyer": "/images/launch-event-flyer.jpg",
+    "flyerAlt": "TrueTouch United Launch Event flyer — Sunday, April 19, 1:00–5:00 PM at The Ospreys at Belmont Bay, 401 Belmont Bay Dr, Woodbridge, VA 22191. Free community event with food trucks, live music, family fun, games, raffle prizes, and giveaways.",
+    "type": "Launch Event",
+    "title": "TrueTouch United Launch Event",
+    "when": "Sunday, April 19 · 1–5 PM",
+    "where": "401 Belmont Bay Dr, Woodbridge, VA 22191",
+    "description": "Meet the founders, join a live Q&A, pre-register for 1v1 tournaments, enjoy fun small-sided games and challenges, and enter raffle prizes & giveaways.",
+    "button": "Learn More",
+    "button2": "All Events"
+  },
+  "countdown": {
+    "tag": "Mark Your Calendar",
+    "heading": "Community Launch\n[[Event]]",
+    "where": "401 Belmont Bay Dr, Woodbridge, VA 22191",
+    "button": "Learn More",
+    "target": "2026-04-19T13:00:00-04:00",
+    "endedMessage": "New events coming soon."
+  },
+  "cta": {
+    "heading": "Ready to\nChange a\nKid's Life?",
+    "text": "Your support puts every kid on the pitch. Donate, volunteer, or simply spread the word.",
+    "button": "Donate Now"
+  },
+  "footer": {
+    "newsletterHeading": "Stay in the Loop",
+    "newsletterText": "Events, programs, and ways to support youth soccer.",
+    "blurb": "Empowering youth through soccer in Woodbridge, Virginia. Building confidence, promoting equality, and igniting a love for the beautiful game."
+  }
+}

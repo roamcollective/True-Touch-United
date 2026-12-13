@@ -1,0 +1,29 @@
+{
+  "fundraising": {
+    "tag": "Fundraising Goal",
+    "heading": "Help Us Hit\nOur [[Goal]]",
+    "raisedLabel": "Raised so far",
+    "raised": 1424,
+    "goalLabel": "Goal",
+    "goal": 50000,
+    "ofLabel": "of our",
+    "button": "Contribute Now"
+  },
+  "contactForm": {
+    "accessKey": "bfb72ffb-b92b-4630-bd8e-919b5367f1f2",
+    "fromName": "TrueTouch United Website"
+  },
+  "instagram": "https://www.instagram.com/truetouchunited",
+  "facebook": "https://www.facebook.com/61577004368306",
+  "youtube": "https://youtu.be/icgOUvK996c",
+  "tiktok": "https://www.tiktok.com/@truetouchunited",
+  "donateUrl": "https://www.zeffy.com/en-US/donation-form/donate-to-help-kids-play-without-a-price",
+  "email": "Truetouchunited@gmail.com",
+  "url": "https://www.truetouchunited.com",
+  "brandName": "TRUETOUCH UNITED",
+  "orgName": "TrueTouch United",
+  "logo": "/images/Truetouchlogo.jpg",
+  "copyright": "© 2026 TrueTouch United. All rights reserved.",
+  "poweredBy": "Powered by Roam Collective.",
+  "footerLocation": "Woodbridge, VA\nUnited States"
+}

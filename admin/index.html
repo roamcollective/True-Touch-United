@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TrueTouch United — Website Editor</title>
+<link rel="icon" href="/images/Truetouchlogo.jpg">
+<link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+</head>
+<body>
+<script>window.CMS_MANUAL_INIT = true;</script>
+<script src="https://unpkg.com/@sveltia/cms@5.7.5/dist/sveltia-cms.js"></script>
+<script>
+  // The login helper lives on whichever address this editor is opened from.
+  CMS.init({ config: { backend: { base_url: location.origin } } });
+</script>
+</body>
+</html>

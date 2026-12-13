@@ -1,0 +1,12 @@
+{
+  "name": "true-touch-united",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TrueTouch United website. Content lives in content/*.json and is edited at /admin.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

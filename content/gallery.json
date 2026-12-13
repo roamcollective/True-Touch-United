@@ -1,0 +1,104 @@
+{
+  "seo": {
+    "title": "Gallery & Media — TrueTouch United",
+    "description": "See TrueTouch United in action. Photos, videos, and highlights from our youth soccer events in Woodbridge, Virginia.",
+    "keywords": "soccer photos, youth sports gallery, TrueTouch United media, Woodbridge soccer"
+  },
+  "hero": {
+    "heading": "Gallery &\n[[Media]]",
+    "desc": "Every shot below is a real moment from our clinics, scrimmages, and weekend sessions in Woodbridge."
+  },
+  "video": {
+    "tag": "Featured",
+    "heading": "Watch Us in [[Action]]",
+    "embedUrl": "https://www.youtube.com/embed/icgOUvK996c",
+    "title": "TrueTouch United"
+  },
+  "photos": {
+    "tag": "Photos",
+    "heading": "Moments That [[Matter]]",
+    "headline": "TTU 1v1 Showdown · 09/20/25",
+    "items": [
+      {
+        "large": true,
+        "image": "/images/ttu-1.jpg",
+        "alt": "TrueTouch United players in a launch day huddle in Woodbridge, Virginia",
+        "caption": "Launch day huddle — Woodbridge, VA",
+        "zoomCaption": "Launch day team huddle — Woodbridge, VA"
+      },
+      {
+        "large": false,
+        "image": "/images/ttu-2.jpg",
+        "alt": "Player working through 1v1 ball mastery during our Saturday clinic",
+        "caption": "1v1 ball mastery — Saturday clinic",
+        "zoomCaption": "1v1 ball mastery reps during Saturday clinic"
+      },
+      {
+        "large": false,
+        "image": "/images/ttu-3.jpg",
+        "alt": "U12 girls running a small-sided scrimmage at TrueTouch United",
+        "caption": "U12 small-sided scrimmage",
+        "zoomCaption": "U12 girls running a small-sided scrimmage"
+      },
+      {
+        "large": false,
+        "image": "/images/ttu-4.jpg",
+        "alt": "Parents and players smiling on the sideline after a TrueTouch session",
+        "caption": "Family support on the touchline",
+        "zoomCaption": "Parents and players on the sideline after training"
+      },
+      {
+        "large": false,
+        "image": "/images/Truetouchlogo-dark.png",
+        "alt": "Coach Jose demoing first-touch technique for the group",
+        "caption": "Coach Jose on first-touch detail",
+        "zoomCaption": "Coach Jose demoing first touches"
+      },
+      {
+        "large": false,
+        "image": "/images/ttu-6.jpg",
+        "alt": "TrueTouch United keeper exploding to a quick-fire shot",
+        "caption": "Goalkeeper reaction drills",
+        "zoomCaption": "Goalkeepers reacting to quick-fire shots"
+      },
+      {
+        "large": false,
+        "image": "/images/ttu-7.jpg",
+        "alt": "Players trading high fives after their reps",
+        "caption": "Post-session high fives",
+        "zoomCaption": "Players trading high fives after reps"
+      },
+      {
+        "large": false,
+        "image": "/images/ttu-8.jpg",
+        "alt": "Volunteers setting up mini-goals before training",
+        "caption": "Volunteers make the field happen",
+        "zoomCaption": "Volunteers setting up mini-goals at Jefferson Plaza"
+      },
+      {
+        "large": false,
+        "image": "/images/ttu-9.jpg",
+        "alt": "Skills challenge finisher throwing up a smile for the camera",
+        "caption": "Skills challenge finisher",
+        "zoomCaption": "Skills challenge finisher throwing up a smile"
+      }
+    ],
+    "loopCopies": 3
+  },
+  "social": {
+    "tag": "Follow Along",
+    "heading": "Stay [[Connected]]",
+    "instagram": {
+      "text": "Behind-the-scenes, game highlights, and community moments.",
+      "button": "Follow Us"
+    },
+    "youtube": {
+      "text": "Full match recaps, drills, and player spotlights.",
+      "button": "Watch Now"
+    },
+    "tiktok": {
+      "text": "Quick clips, skills challenges, and fun content from the pitch.",
+      "button": "Follow"
+    }
+  }
+}

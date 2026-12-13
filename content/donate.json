@@ -1,0 +1,107 @@
+{
+  "seo": {
+    "title": "Donate — TrueTouch United",
+    "description": "Support TrueTouch United. Your donation helps provide free soccer programs for youth in Woodbridge, Virginia. Every dollar puts a kid on the pitch.",
+    "keywords": "donate youth soccer, support kids sports, TrueTouch United donation, Woodbridge nonprofit",
+    "socialDescription": "Your donation helps provide free soccer programs for youth in Woodbridge, Virginia."
+  },
+  "hero": {
+    "heading": "Support\nthe [[Mission]]",
+    "desc": "Every dollar you give puts a kid on the pitch. TrueTouch United is a registered 501(c)(3) nonprofit — your generosity changes lives and may be tax-deductible."
+  },
+  "story": {
+    "badge": "Registered 501(c)(3) Nonprofit",
+    "heading": "Why Your\nDonation [[Matters]]",
+    "lead": "Too many kids in Woodbridge want to play soccer but get priced out before they ever step on the field.",
+    "points": [
+      {
+        "text": "**Fees covered.** Registration costs should never decide whether a child gets to play."
+      },
+      {
+        "text": "**Gear included.** Cleats, uniforms, shin guards, and equipment are often the real barrier."
+      },
+      {
+        "text": "**100% access.** TrueTouch United covers the full cost so families pay nothing."
+      }
+    ],
+    "closing": "Your donation goes straight to the kids — not overhead bloat, not corporate salaries. Just real support that gets more children on the pitch."
+  },
+  "card": {
+    "kicker": "Give with confidence",
+    "heading": "Our Promise",
+    "text": "Every dollar you donate helps remove financial barriers for youth soccer. We stay lean, volunteer-driven, and focused on direct impact.",
+    "promises": [
+      {
+        "text": "Direct support for youth soccer access"
+      },
+      {
+        "text": "Volunteer-led, community-first model"
+      },
+      {
+        "text": "Secure giving through Zeffy with zero platform fees"
+      }
+    ],
+    "button": "Donate Now on Zeffy",
+    "trustNote": "TrueTouch United is a registered nonprofit organization. Donations may be tax-deductible to the fullest extent allowed by law.",
+    "feeNote": "100% goes to the kids — Zeffy charges zero platform fees"
+  },
+  "where": {
+    "tag": "Transparency",
+    "heading": "Where Your\nMoney [[Goes]]",
+    "intro": "Every cent is accounted for. Here's exactly what your donations fund.",
+    "items": [
+      {
+        "icon": "⚽",
+        "title": "Equipment",
+        "text": "Soccer balls, cones, goals, and training gear for practices and events."
+      },
+      {
+        "icon": "👕",
+        "title": "Uniforms & Kits",
+        "text": "Jerseys, shorts, socks, cleats, and shin guards — everything a player needs."
+      },
+      {
+        "icon": "🏟️",
+        "title": "Field & Venue",
+        "text": "Renting pitches and facilities for training sessions, events, and tournaments."
+      },
+      {
+        "icon": "📋",
+        "title": "Registration",
+        "text": "Covering league registration fees so no child is turned away from playing."
+      }
+    ]
+  },
+  "impact": {
+    "tag": "Your Impact",
+    "heading": "Every Dollar\n[[Counts]]",
+    "items": [
+      {
+        "icon": "⚽",
+        "price": "$10",
+        "label": "Provides",
+        "title": "A Soccer Ball",
+        "text": "One ball can spark a lifelong love for the game."
+      },
+      {
+        "icon": "👕",
+        "price": "$25",
+        "label": "Provides",
+        "title": "A Full Kit",
+        "text": "Jersey, shorts, socks — everything to feel part of the team."
+      },
+      {
+        "icon": "🌟",
+        "price": "$100",
+        "label": "Sponsors",
+        "title": "A Full Season",
+        "text": "Registration, equipment, and everything for an entire season of play."
+      }
+    ]
+  },
+  "finalCta": {
+    "heading": "Every Kid Deserves\na Chance to Play",
+    "text": "100% of your donation goes directly to youth soccer programs in Woodbridge, VA. Zero platform fees through Zeffy.",
+    "button": "Donate Now on Zeffy"
+  }
+}

@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
   const session = L.getSession(req);
   if (!session) return deny(res, 401, "Not signed in");
   const token = process.env.GITHUB_CMS_TOKEN;
-  if (!token) return deny(res, 503, "Editing is not connected to GitHub yet (missing GITHUB_CMS_TOKEN).");
+  // Reads of this public repository work without a token; saving needs GITHUB_CMS_TOKEN.
   const branch = L.targetBranch();
   if (!branch) return deny(res, 503, "No editing branch is configured for this deployment.");
   const [owner, repo] = L.targetRepo().split("/");
@@ -42,9 +42,10 @@ module.exports = async (req, res) => {
   const kind = segs[1] || "";
   const rest = "/" + segs.slice(2).join("/");
   const method = req.method.toUpperCase();
+  let isWrite = false;
 
   const headers = {
-    Authorization: "Bearer " + token,
+    ...(token ? { Authorization: "Bearer " + token } : {}),
     Accept: req.headers.accept || "application/vnd.github+json",
     "User-Agent": "ttu-editor-proxy",
     "X-GitHub-Api-Version": "2022-11-28",
@@ -66,6 +67,7 @@ module.exports = async (req, res) => {
       const b = vars.input && vars.input.branch;
       if (!b || String(b.repositoryNameWithOwner).toLowerCase() !== (owner + "/" + repo).toLowerCase()) return deny(res, 403, "Only this website's repository can be edited.");
       if (b.branchName !== branch) return deny(res, 403, "Edits can only be saved to the " + branch + " branch.");
+      isWrite = true;
     } else if (vars.owner === undefined) {
       return deny(res, 403, "This request is not allowed.");
     }
@@ -83,11 +85,12 @@ module.exports = async (req, res) => {
     const sub = rest.slice(repoPath.length);
     let allowed = false;
     if (method === "GET" || method === "HEAD") allowed = READ_PATTERNS.some((p) => p.test(sub));
-    else if (method === "POST" && (sub === "/git/blobs" || sub === "/git/trees" || sub === "/git/commits")) allowed = true;
+    else if (method === "POST" && (sub === "/git/blobs" || sub === "/git/trees" || sub === "/git/commits")) { allowed = true; isWrite = true; }
     else if (method === "PATCH" && sub.startsWith("/git/refs/heads/")) {
       const ref = decodeURIComponent(sub.slice("/git/refs/heads/".length));
       if (ref !== branch) return deny(res, 403, "Edits can only be saved to the " + branch + " branch.");
       allowed = true;
+      isWrite = true;
     }
     if (!allowed) return deny(res, 403, "This request is not allowed.");
     if (method === "POST" || method === "PATCH") {
@@ -99,6 +102,7 @@ module.exports = async (req, res) => {
     return deny(res, 404, "Not found");
   }
 
+  if (isWrite && !token) return deny(res, 503, "Saving is not connected yet (missing GITHUB_CMS_TOKEN).");
   const r = await fetch(target, { method, headers, body });
   const buf = Buffer.from(await r.arrayBuffer());
   res.statusCode = r.status;

@@ -35,9 +35,12 @@ module.exports = async (req, res) => {
   const repoPath = "/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo);
 
   const url = new URL(req.url, "https://" + req.headers.host);
-  if (!url.pathname.startsWith(PREFIX)) return deny(res, 404, "Not found");
-  const kind = url.pathname.slice(PREFIX.length).split("/")[0];
-  const rest = "/" + url.pathname.slice(PREFIX.length).split("/").slice(1).join("/");
+  const sub = String(req.query.p ?? url.searchParams.get("p") ?? "");
+  const segs = (Array.isArray(sub) ? sub.join("/") : sub).split("/").filter(Boolean);
+  // p looks like "api/v3/..." or "api/graphql"
+  if (segs[0] !== "api") return deny(res, 404, "Not found");
+  const kind = segs[1] || "";
+  const rest = "/" + segs.slice(2).join("/");
   const method = req.method.toUpperCase();
 
   const headers = {
@@ -91,7 +94,7 @@ module.exports = async (req, res) => {
       body = await L.readRaw(req);
       headers["Content-Type"] = "application/json";
     }
-    target = GH + rest + url.search;
+    target = GH + rest + (url.search ? "?" + [...url.searchParams].filter(([k]) => k !== "p" && k !== "path").map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&") : "");
   } else {
     return deny(res, 404, "Not found");
   }

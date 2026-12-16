@@ -15,5 +15,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/ghproxy/:path*",
+      "destination": "/api/ghproxy?p=:path*"
+    }
   ]
 }

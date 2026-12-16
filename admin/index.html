@@ -82,7 +82,7 @@
     var s = document.createElement('script');
     s.src = 'https://unpkg.com/@sveltia/cms@5.7.5/dist/sveltia-cms.js';
     s.onload = function () {
-      CMS.init({ config: { backend: { api_root: location.origin + '/api/gh', graphql_api_root: location.origin + '/api/gh' } } });
+      CMS.init({ config: { backend: { api_root: location.origin + '/api/ghproxy', graphql_api_root: location.origin + '/api/ghproxy' } } });
     };
     document.body.appendChild(s);
   }

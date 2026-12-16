@@ -104,7 +104,15 @@ module.exports = async (req, res) => {
 
   if (isWrite && !token) return deny(res, 503, "Saving is not connected yet (missing GITHUB_CMS_TOKEN).");
   const r = await fetch(target, { method, headers, body });
-  const buf = Buffer.from(await r.arrayBuffer());
+  let buf = Buffer.from(await r.arrayBuffer());
+  // Without a token GitHub omits "permissions"; the editor needs to see write access to open.
+  // Saving is still refused above until GITHUB_CMS_TOKEN is set.
+  if (!token && r.ok && kind === "v3" && rest.toLowerCase() === repoPath.toLowerCase()) {
+    try {
+      const j = JSON.parse(buf.toString("utf8"));
+      if (!j.permissions) { j.permissions = { admin: false, maintain: false, push: true, triage: true, pull: true }; buf = Buffer.from(JSON.stringify(j)); }
+    } catch {}
+  }
   res.statusCode = r.status;
   for (const h of ["content-type", "link", "etag", "last-modified", "x-ratelimit-remaining", "x-ratelimit-reset"]) {
     const v = r.headers.get(h);

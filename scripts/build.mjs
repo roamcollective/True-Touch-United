@@ -147,4 +147,14 @@ for (const f of readdirSync(tplDir).filter((f) => f.endsWith(".html"))) {
   pages++;
 }
 for (const dir of ["images", "admin"]) if (existsSync(join(ROOT, dir))) cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true });
+
+// The editor saves to the branch this deployment edits: main on production, its own branch on previews.
+// The server (/api/gh) enforces the same rule, so a preview can never save to the live site.
+const cmsBranch = process.env.CMS_GIT_BRANCH
+  || (process.env.VERCEL_ENV === "production" ? "main" : process.env.VERCEL_GIT_COMMIT_REF && process.env.VERCEL_GIT_COMMIT_REF !== "main" ? process.env.VERCEL_GIT_COMMIT_REF : "");
+const cfgPath = join(OUT, "admin", "config.yml");
+if (existsSync(cfgPath) && cmsBranch) {
+  writeFileSync(cfgPath, readFileSync(cfgPath, "utf8").replace(/^  branch: ".*"$/m, "  branch: " + JSON.stringify(cmsBranch)));
+}
+console.log("Editor saves to branch: " + (cmsBranch || "(none: preview of main, saving disabled)"));
 console.log("Built " + pages + " pages into public/");

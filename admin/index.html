@@ -7,13 +7,125 @@
 <title>TrueTouch United — Website Editor</title>
 <link rel="icon" href="/images/Truetouchlogo.jpg">
 <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; }
+  #ttu-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f6f4; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1d1f; padding: 24px; box-sizing: border-box; }
+  #ttu-login[hidden], #ttu-bar[hidden] { display: none; }
+  .card { width: 100%; max-width: 380px; background: #fff; border: 1px solid #e3e3df; border-radius: 14px; padding: 32px 28px; box-shadow: 0 8px 30px rgba(0,0,0,.06); text-align: center; }
+  .card img { width: 84px; height: 84px; object-fit: contain; }
+  .card h1 { font-size: 21px; margin: 14px 0 6px; }
+  .card p { margin: 0 0 20px; color: #555; font-size: 15px; line-height: 1.45; }
+  .card label { display: block; text-align: left; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .card input { width: 100%; box-sizing: border-box; font-size: 17px; padding: 12px 14px; border: 1px solid #c9c9c4; border-radius: 9px; margin-bottom: 14px; }
+  .card input.code { text-align: center; font-size: 26px; letter-spacing: 10px; font-variant-numeric: tabular-nums; }
+  .card button { width: 100%; font-size: 16px; font-weight: 600; padding: 12px; border-radius: 9px; border: 0; background: #1d1d1f; color: #fff; cursor: pointer; }
+  .card button.secondary { background: transparent; color: #1d1d1f; text-decoration: underline; font-weight: 500; margin-top: 10px; }
+  .card button[disabled] { opacity: .6; cursor: default; }
+  .card input:focus-visible, .card button:focus-visible { outline: 3px solid #7aa51b; outline-offset: 2px; }
+  .msg { min-height: 22px; margin-top: 14px; font-size: 14px; }
+  .msg.err { color: #b3261e; }
+  #ttu-bar { position: fixed; right: 12px; bottom: 12px; z-index: 99999; display: flex; gap: 10px; align-items: center; background: #1d1d1f; color: #fff; font: 13px system-ui, sans-serif; padding: 7px 8px 7px 14px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.25); max-width: calc(100vw - 24px); }
+  #ttu-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #ttu-bar a { color: #d8f26a; font-weight: 600; text-decoration: none; padding: 4px 8px; }
+  #ttu-bar a:focus-visible { outline: 2px solid #d8f26a; }
+  @media (max-width: 600px) { #ttu-bar { font-size: 12px; right: 8px; bottom: 8px; } }
+</style>
 </head>
 <body>
-<script>window.CMS_MANUAL_INIT = true;</script>
-<script src="https://unpkg.com/@sveltia/cms@5.7.5/dist/sveltia-cms.js"></script>
+<main id="ttu-login" hidden>
+  <div class="card">
+    <img src="/images/Truetouchlogo.jpg" alt="True Touch United">
+    <h1>Website Editor</h1>
+    <form id="ttu-email-form" novalidate>
+      <p>Enter your email and we'll send you a 6-digit code to sign in.</p>
+      <label for="ttu-email">Email address</label>
+      <input id="ttu-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      <button type="submit">Send me a code</button>
+    </form>
+    <form id="ttu-code-form" novalidate hidden>
+      <p id="ttu-sent"></p>
+      <label for="ttu-code">6-digit code</label>
+      <input id="ttu-code" name="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="7" required>
+      <button type="submit">Sign in</button>
+      <button type="button" class="secondary" id="ttu-back">Use a different email or send a new code</button>
+    </form>
+    <div class="msg" id="ttu-msg" role="status" aria-live="polite"></div>
+  </div>
+</main>
+<div id="ttu-bar" hidden><span id="ttu-who"></span><a href="/api/editor/logout">Log out</a></div>
 <script>
-  // The login helper lives on whichever address this editor is opened from.
-  CMS.init({ config: { backend: { base_url: location.origin } } });
-</script>
+(function () {
+  var login = document.getElementById('ttu-login');
+  var emailForm = document.getElementById('ttu-email-form');
+  var codeForm = document.getElementById('ttu-code-form');
+  var emailInput = document.getElementById('ttu-email');
+  var codeInput = document.getElementById('ttu-code');
+  var msg = document.getElementById('ttu-msg');
+  var bar = document.getElementById('ttu-bar');
+  var currentEmail = '';
+
+  function say(text, err) { msg.textContent = text || ''; msg.className = 'msg' + (err ? ' err' : ''); }
+  function post(url, data) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); });
+  }
+  function startEditor(email) {
+    // The editor talks to our own server, which holds the GitHub access. The browser only keeps a placeholder.
+    try {
+      localStorage.setItem('sveltia-cms.user', JSON.stringify({ backendName: 'github', token: 'email-session', id: 1, login: email, name: email, email: email }));
+    } catch (e) {}
+    login.hidden = true;
+    document.getElementById('ttu-who').textContent = 'Signed in as ' + email;
+    bar.hidden = false;
+    window.CMS_MANUAL_INIT = true;
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/@sveltia/cms@5.7.5/dist/sveltia-cms.js';
+    s.onload = function () {
+      CMS.init({ config: { backend: { api_root: location.origin + '/api/gh', graphql_api_root: location.origin + '/api/gh' } } });
+    };
+    document.body.appendChild(s);
+  }
+
+  emailForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = emailInput.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Please enter a valid email address.', true); return; }
+    var btn = emailForm.querySelector('button'); btn.disabled = true; say('Sending…');
+    post('/api/editor/request-code', { email: email }).then(function (r) {
+      btn.disabled = false;
+      if (r.status !== 200) { say(r.body.message || 'Something went wrong. Please try again.', true); return; }
+      currentEmail = email;
+      document.getElementById('ttu-sent').textContent = r.body.message;
+      emailForm.hidden = true; codeForm.hidden = false; say('');
+      codeInput.value = ''; codeInput.focus();
+    }).catch(function () { btn.disabled = false; say('Something went wrong. Please try again.', true); });
+  });
+
+  codeForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = codeForm.querySelector('button'); btn.disabled = true; say('Checking…');
+    post('/api/editor/verify', { email: currentEmail, code: codeInput.value }).then(function (r) {
+      btn.disabled = false;
+      if (r.body.ok) { say('Signed in. Loading the editor…'); startEditor(currentEmail); return; }
+      say(r.body.message || 'That code didn\'t work.', true);
+      codeInput.select();
+    }).catch(function () { btn.disabled = false; say('Something went wrong. Please try again.', true); });
+  });
+
+  document.getElementById('ttu-back').addEventListener('click', function () {
+    codeForm.hidden = true; emailForm.hidden = false; say(''); emailInput.focus();
+  });
+
+  fetch('/api/editor/session', { credentials: 'same-origin', cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) {
+      if (s && s.ok) { startEditor(s.email); return; }
+      try { localStorage.removeItem('sveltia-cms.user'); } catch (e) {}
+      login.hidden = false; emailInput.focus();
+    })
+    .catch(function () { login.hidden = false; });
+})();
+<\/script>
 </body>
 </html>

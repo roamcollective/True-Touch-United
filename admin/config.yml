@@ -4,9 +4,9 @@ backend:
   name: "github"
   repo: "roamcollective/True-Touch-United"
   branch: "main"
-  auth_endpoint: "api/auth"
 site_url: "https://www.truetouchunited.com"
 display_url: "https://www.truetouchunited.com"
+logout_redirect_url: "/api/editor/logout"
 logo:
   src: "/images/Truetouchlogo.jpg"
 media_folder: "images"

@@ -1,30 +1,50 @@
-# Handover notes (for whoever owns the site)
+# Handover notes: True Touch United website editor
+
+*Updated 2026-12-16. Plan decided by Kev: Roam keeps hosting (GitHub repo roamcollective/True-Touch-United and Roam's Vercel project). Editors sign in with an email code, no GitHub account needed.*
 
 Everything here is free except the domain renewal.
 
-## Accounts the owner needs
-| What | Used for | Cost |
-|---|---|---|
-| GitHub account/organization | Holds the site files and the edit history | Free |
-| Vercel account (Hobby) | Builds and hosts the site | Free |
-| Domain registrar login (truetouchunited.com is registered at Wix) | Domain renewal and DNS | Domain renewal only |
-| Web3Forms key | Emails contact-form messages | Free |
-| Zeffy account | Donations (already theirs) | Free |
+## How editing works
+1. The editor opens **https://www.truetouchunited.com/admin/**.
+2. They type their email and press **Send me a code**.
+3. If that email is on the editor list, a 6-digit code arrives by email. It expires after 10 minutes and works once.
+4. They enter the code and the Sveltia editor opens. They stay signed in for 7 days on that browser.
+5. **Save** commits the change to the site. The site rebuilds and the change is live in about a minute.
+6. **Log out** (bottom right) ends the session.
 
-## One-time dashboard login setup (about 10 minutes, free)
-1. On GitHub (as the owner account/organization): Settings → Developer settings → OAuth Apps → **New OAuth App**.
-   - Homepage URL: `https://www.truetouchunited.com`
-   - Authorization callback URL: `https://www.truetouchunited.com/api/callback`
-2. Copy the **Client ID**, generate a **Client secret**.
-3. In Vercel → the project → Settings → Environment Variables, add `GITHUB_OAUTH_ID` and `GITHUB_OAUTH_SECRET` (Production), then redeploy.
-4. In `admin/config.yml`, set `backend.repo` to the repository's final `owner/name` if it has moved.
-5. Add each editor as a collaborator (Write access) on the repository. They sign in at `/admin/` with their own free GitHub account.
+The browser never receives a GitHub token. The site's server checks the sign-in cookie and talks to GitHub with a token that only Roam holds.
 
-If you skip steps 1-3, editors can still sign in with "Sign In Using Access Token" (a GitHub personal access token), which is more technical.
+## Adding or removing an editor
+The editor list is the Vercel environment variable **EDITOR_EMAILS**.
+
+1. Vercel -> project **true-touch-united** -> Settings -> Environment Variables.
+2. Edit **EDITOR_EMAILS** (Production). Use a comma-separated list, for example: `thane@example.com, other@example.com` (replace with the real addresses).
+3. Save, then redeploy Production so the change takes effect (Deployments -> the current Production deployment -> Redeploy).
+4. **To add:** add the email to the list. **To remove:** delete the email from the list. Their existing sessions stop working once the redeploy is live, because every request checks the list.
+
+Editors do not need a GitHub account, a Vercel account, or a password.
+
+## Environment variables (Production)
+| Name | Purpose |
+|---|---|
+| `EDITOR_EMAILS` | Comma-separated emails allowed to edit |
+| `EDITOR_SESSION_SECRET` | Random secret, at least 32 characters, used to sign codes and sessions. Changing it signs everyone out. |
+| `RESEND_API_KEY` | Sends the code emails (Roam's Resend account) |
+| `GITHUB_CMS_TOKEN` | GitHub token used by the server to save changes. Fine-grained, only this repository, Contents: Read and write. |
+| `EDITOR_EMAIL_FROM` | Optional. Sender shown on the code email. Default: `True Touch United Website <noreply@roamprints.studio>` |
+| `CMS_GIT_BRANCH` | Optional. Forces the branch saves go to. Leave unset: Production saves to `main`, previews save to their own branch and never to `main`. |
+
+## Limits and safety
+- Codes: 6 digits, 10 minutes, single use, at most 5 wrong tries per code.
+- Code requests: at most 3 per email and 10 per IP address in 15 minutes. Code checks: at most 20 per IP in 15 minutes.
+- An email that is not on the list gets exactly the same reply as one that is, and no email is sent.
+- The session cookie is signed, HttpOnly, Secure and SameSite=Lax.
+- The server only lets the editor read and save this one repository, and only on the branch that deployment edits.
+- The old GitHub sign-in addresses (`/api/auth`, `/api/callback`) are switched off and answer "no longer used".
+- Codes are not kept in a database. The code is tied to a signed cookie in the browser that asked for it, so it only works in that browser. The "already used" record and the rate-limit counters live in server memory, per instance, so they are best effort across serverless instances.
 
 ## Contact form
-The form posts to Web3Forms with the access key in `content/site.json` (`contactForm.accessKey`).
-Create a free key at web3forms.com using the email address that should receive messages and paste it in via **Site settings → Contact form delivery**.
+The form posts to Web3Forms with the access key in `content/site.json` (`contactForm.accessKey`). It can be changed in the editor under **Site settings -> Contact form delivery**.
 
-## Known items in the existing content (not changed in this update)
-See the report in the project notes: expired countdown/event dates, a broken gallery image path, a non-working newsletter box, and oversized photos.
+## Known items in the existing content (not changed)
+The expired April 19 launch event and countdown, the Saturday/Sunday mismatch on the Events page, the broken gallery image path, the newsletter box that is not connected, and large photos.

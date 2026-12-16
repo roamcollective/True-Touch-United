@@ -2,7 +2,7 @@
 // The browser talks to this address instead of api.github.com. It must hold a valid editor session
 // cookie. The server swaps in the Roam-held GitHub token, so no GitHub token ever reaches the browser.
 // Only this one repository is reachable, and writes only go to the branch this deployment edits.
-const L = require("../_lib.js");
+const L = require("./_lib.js");
 
 const GH = "https://api.github.com";
 const PREFIX = "/api/gh/api/";
